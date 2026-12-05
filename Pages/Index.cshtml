@@ -1,0 +1,103 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "الرئيسية";
+}
+
+<!-- قسم البداية -->
+<section id="hero">
+    <div class="scroll-reveal hero-container">
+        <div class="luxury-pill" data-i18n="hero_badge">هندسة برمجية • أمن سيبراني • تصميم أنظمة</div>
+        <h1 class="hero-title metallic-text" data-i18n="hero_title">نصنع المعايير الجديدة في عالم البرمجيات</h1>
+        <p class="hero-subtitle" data-i18n="hero_desc">
+            تطوير أنظمة متكاملة ببنية تحتية محصّنة، وأداء فائق السرعة، وتجربة بصرية مصممة بأدق تفاصيل الفخامة الرقمية.
+        </p>
+        <div class="hero-actions">
+            <a href="#projects" class="cyber-btn primary-glow" data-i18n="hero_cta">استعراض الأعمال</a>
+            <a href="#contact" class="cyber-btn outline-btn" data-i18n="nav_contact">بدء مشروع</a>
+        </div>
+    </div>
+</section>
+
+<!-- قسم الخبرات الأساسية -->
+<section id="expertise">
+    <div class="section-header scroll-reveal">
+        <span class="section-eyebrow" data-i18n="exp_eyebrow">القدرات التقنية</span>
+        <h2 class="metallic-text section-heading" data-i18n="exp_title">دقة الهندسة وقوة الحماية</h2>
+    </div>
+    
+    <div class="cards-grid">
+        <div class="metal-card spotlight-card scroll-reveal">
+            <div class="card-number">01</div>
+            <h3 class="card-title" data-i18n="exp1_title">هندسة الأنظمة والبرمجيات</h3>
+            <p class="card-desc" data-i18n="exp1_desc">
+                بناء تطبيقات ويب عالية الاعتمادية باستخدام ASP.NET Core بمعمارية نظيفة وقابلة للتوسع دون قيود.
+            </p>
+        </div>
+
+        <div class="metal-card spotlight-card scroll-reveal">
+            <div class="card-number">02</div>
+            <h3 class="card-title" data-i18n="exp2_title">الأمن السيبراني والتحصين</h3>
+            <p class="card-desc" data-i18n="exp2_desc">
+                تأمين البيانات، تحليل الثغرات، وتطبيق بروتوكولات الحماية المتقدمة لضمان استمرارية وسلامة الأنظمة.
+            </p>
+        </div>
+
+        <div class="metal-card spotlight-card scroll-reveal">
+            <div class="card-number">03</div>
+            <h3 class="card-title" data-i18n="exp3_title">تجربة المستخدم الفاخرة</h3>
+            <p class="card-desc" data-i18n="exp3_desc">
+                تصميم واجهات تفاعلية متجاوبة تجمع بين الانسيابية البصرية، التباين المدروس، وسرعة الاستجابة.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- قسم المشاريع المختارة -->
+<section id="projects">
+    <div class="section-header scroll-reveal">
+        <span class="section-eyebrow" data-i18n="proj_eyebrow">نماذج مختارة</span>
+        <h2 class="metallic-text section-heading" data-i18n="projects_title">أبرز المشاريع</h2>
+    </div>
+    
+    <div class="cards-grid">
+        <div class="metal-card spotlight-card scroll-reveal">
+            <div class="card-meta">
+                <span class="tag-neon">SYSTEM ARCHITECTURE</span>
+                <span class="year-tag">2026</span>
+            </div>
+            <h3 class="card-title" data-i18n="proj1_title">منظومة الرصد والتحليل المتقدم</h3>
+            <p class="card-desc" data-i18n="proj1_desc">منصة مركزية لمراقبة الأداء وتحليل البيانات اللحظية بواجهة تحكم فائقة الدقة.</p>
+        </div>
+
+        <div class="metal-card spotlight-card scroll-reveal">
+            <div class="card-meta">
+                <span class="tag-neon">CYBERSECURITY</span>
+                <span class="year-tag">2026</span>
+            </div>
+            <h3 class="card-title" data-i18n="proj2_title">بوابة الحماية والتشفير المؤسسي</h3>
+            <p class="card-desc" data-i18n="proj2_desc">حل أمني متكامل لإدارة الصلاحيات وحماية واجهات البرمجة من الاختراقات.</p>
+        </div>
+
+        <div class="metal-card spotlight-card scroll-reveal">
+            <div class="card-meta">
+                <span class="tag-neon">ENTERPRISE WEB</span>
+                <span class="year-tag">2025</span>
+            </div>
+            <h3 class="card-title" data-i18n="proj3_title">منصة الإدارة السحابية الذكية</h3>
+            <p class="card-desc" data-i18n="proj3_desc">نظام إداري متكامل مبني بأحدث تقنيات الويب لتسريع العمليات واتخاذ القرار.</p>
+        </div>
+    </div>
+</section>
+
+<!-- قسم التواصل الفخم -->
+<section id="contact">
+    <div class="metal-card spotlight-card contact-box scroll-reveal">
+        <span class="section-eyebrow" data-i18n="contact_eyebrow">تواصل مباشر</span>
+        <h2 class="metallic-text section-heading" data-i18n="contact_title">هل لديك مشروع يتطلب التميز؟</h2>
+        <p class="hero-subtitle" style="margin: 0 auto 30px;" data-i18n="contact_desc">
+            متاح للاستشارات التقنية، تطوير الأنظمة الخاصة، وبناء المنصات الرقمية رفيعة المستوى.
+        </p>
+        <a href="mailto:contact@yourdomain.com" class="cyber-btn primary-glow" data-i18n="contact_btn">إرسال رسالة إلكترونية</a>
+    </div>
+</section>

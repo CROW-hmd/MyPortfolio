@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بورتفوليو | فخامة رقمية</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- شريط تقدم التمرير المضيء -->
+    <div id="scroll-progress"></div>
+
+    <!-- خلفية الكانفاس للتموجات المعدنية والضوئية -->
+    <canvas id="luxury-canvas"></canvas>
+
+    <!-- هالة إضاءة تتبع مؤشر الماوس -->
+    <div id="cursor-glow"></div>
+
+    <header class="glass-navbar">
+        <div class="logo metallic-text" data-i18n="brand">PORTFOLIO</div>
+        
+        <nav class="nav-links">
+            <a href="#hero" data-i18n="nav_home">الرئيسية</a>
+            <a href="#expertise" data-i18n="nav_expertise">الخبرات</a>
+            <a href="#projects" data-i18n="nav_projects">الأعمال</a>
+            <a href="#contact" data-i18n="nav_contact">التواصل</a>
+        </nav>
+
+        <div class="controls">
+            <button id="lang-toggle" class="cyber-btn" aria-label="Change Language">
+                <span id="lang-label">EN</span>
+            </button>
+
+            <button id="theme-toggle" class="cyber-btn theme-btn" aria-label="Toggle Theme">
+                <span class="icon-sun">☀️</span>
+                <span class="icon-moon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

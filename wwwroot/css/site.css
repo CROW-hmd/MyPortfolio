@@ -1,0 +1,412 @@
+:root {
+  /* الثيم الداكن الملكي (أزرق عميق + نيون + معدن مصقول) */
+  --bg-primary: #03060e;
+  --bg-secondary: #070d1f;
+  --card-bg: rgba(10, 17, 36, 0.55);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+
+  --accent-blue: #0a2463;
+  --neon-glow: #00f0ff;
+  --neon-secondary: #3b82f6;
+
+  /* تدرج معدني ثلاثي الأبعاد */
+  --metallic-gradient: linear-gradient(120deg, #ffffff 0%, #cbd5e1 30%, #00f0ff 50%, #94a3b8 70%, #ffffff 100%);
+  --border-metallic: rgba(0, 240, 255, 0.22);
+  --spotlight-color: rgba(0, 240, 255, 0.16);
+
+  /* سرعة التحول التدريجي الفائق للثيم */
+  --theme-transition: background-color 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+    color 1.4s ease,
+    border-color 1.6s ease,
+    box-shadow 1.6s ease;
+}
+
+[data-theme="light"] {
+  /* الثيم الفاتح الفاخر (Off-white حريري + سمائي معدني) */
+  --bg-primary: #f6f5f0;
+  --bg-secondary: #ebe9e1;
+  --card-bg: rgba(255, 255, 255, 0.68);
+  --text-primary: #090d16;
+  --text-secondary: #475569;
+
+  --accent-blue: #0284c7;
+  --neon-glow: #0ea5e9;
+  --neon-secondary: #38bdf8;
+
+  --metallic-gradient: linear-gradient(120deg, #090d16 0%, #334155 30%, #0284c7 50%, #475569 70%, #090d16 100%);
+  --border-metallic: rgba(2, 132, 199, 0.28);
+  --spotlight-color: rgba(14, 165, 233, 0.18);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: var(--theme-transition);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Readex Pro', 'Space Grotesk', sans-serif;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* شريط التمرير العلوي */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-blue), var(--neon-glow));
+  box-shadow: 0 0 15px var(--neon-glow);
+  z-index: 2000;
+  transition: width 0.1s linear, background 1.6s ease;
+}
+
+/* خلفية الكانفاس */
+#luxury-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* هالة الماوس المحيطية */
+#cursor-glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--spotlight-color) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  transition: opacity 0.5s ease;
+}
+
+/* النص المعدني اللامع */
+.metallic-text {
+  background: var(--metallic-gradient);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shineMetal 6s linear infinite;
+  font-weight: 700;
+}
+
+@keyframes shineMetal {
+  to {
+    background-position: 250% center;
+  }
+}
+
+/* الهيدر الزجاجي العائم */
+.glass-navbar {
+  position: fixed;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1240px;
+  padding: 16px 34px;
+  background: var(--card-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border-metallic);
+  border-radius: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+  font-size: 1.45rem;
+  letter-spacing: 3px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 400;
+  position: relative;
+  padding: 6px 0;
+  opacity: 0.85;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--neon-glow);
+  box-shadow: 0 0 12px var(--neon-glow);
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+}
+
+.cyber-btn {
+  background: var(--accent-blue);
+  color: #fff;
+  border: 1px solid var(--neon-glow);
+  padding: 9px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.4s ease, background-color 1.6s ease;
+}
+
+.cyber-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px var(--neon-glow);
+}
+
+.outline-btn {
+  background: transparent;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 15px 32px;
+}
+
+.primary-glow {
+  text-decoration: none;
+  padding: 15px 34px;
+}
+
+[data-theme="dark"] .icon-sun {
+  display: inline;
+}
+
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .icon-moon {
+  display: inline;
+}
+
+/* الأقسام */
+section {
+  min-height: 100vh;
+  padding: 150px 10% 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-container {
+  max-width: 850px;
+}
+
+.luxury-pill {
+  display: inline-block;
+  padding: 7px 20px;
+  border-radius: 50px;
+  background: rgba(0, 240, 255, 0.06);
+  border: 1px solid var(--border-metallic);
+  color: var(--neon-glow);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+  box-shadow: inset 0 0 12px rgba(0, 240, 255, 0.1);
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 5.8vw, 4.8rem);
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 660px;
+  line-height: 1.85;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.section-header {
+  margin-bottom: 45px;
+}
+
+.section-eyebrow {
+  display: block;
+  color: var(--neon-glow);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-heading {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+/* البطاقات المعدنية ذات الانعكاس الضوئي التفاعلي */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 30px;
+}
+
+.metal-card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  background: var(--card-bg);
+  border: 1px solid var(--border-metallic);
+  border-radius: 26px;
+  padding: 40px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out, box-shadow 0.4s ease, background-color 1.6s ease, border-color 1.6s ease;
+}
+
+/* بقعة ضوء معدنية تتبع الماوس داخل كل بطاقة */
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(450px circle at var(--mouse-x) var(--mouse-y),
+      var(--spotlight-color),
+      transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.metal-card:hover {
+  border-color: var(--neon-glow);
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.35), 0 0 30px var(--spotlight-color);
+}
+
+.card-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--neon-glow);
+  opacity: 0.45;
+  margin-bottom: 20px;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.tag-neon {
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  color: var(--neon-glow);
+  border: 1px solid var(--border-metallic);
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+
+.year-tag {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.card-title {
+  color: var(--text-primary);
+  font-size: 1.45rem;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.card-desc {
+  color: var(--text-secondary);
+  line-height: 1.85;
+  font-weight: 300;
+}
+
+.contact-box {
+  text-align: center;
+  padding: 70px 40px;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* حركات الـ Scroll (ظهور واختفاء سينمائي) */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(50px) scale(0.96);
+  filter: blur(10px);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1s ease;
+}
+
+.scroll-reveal.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  section {
+    padding: 130px 6% 70px;
+  }
+}
